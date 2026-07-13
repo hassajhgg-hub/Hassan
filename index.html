@@ -1,988 +1,313 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>Untitled</title>
-    
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منظومة الوقت النبوي الإمبراطورية السيبرانية | الإصدار التكتيكي 5.0</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap">
-    
-    <style>
-        /* ==========================================================================
-           الهوية البصرية التكتيكية العسكرية (F-35 & Quantum Tech Aesthetic)
-           ========================================================================== */
-        :root {
-            --bg-main: #06090f;
-            --surface-card: #0c1322;
-            --surface-inner: #03060a;
-            --neon-blue: #00f0ff;
-            --neon-green: #39ff14;
-            --neon-crimson: #ff0055;
-            --neon-gold: #ffd700;
-            --tech-silver: #a2b4c7;
-            --text-pure: #ffffff;
-            --border-glow: rgba(0, 240, 255, 0.15);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppForge AI | تحويل المواقع إلى تطبيقات Android و iOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06111f;
+      --bg-soft: #0b1a2f;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-strong: rgba(255, 255, 255, 0.14);
+      --text: #f8fbff;
+      --muted: #aabbd1;
+      --primary: #3ee7ff;
+      --secondary: #8b5cf6;
+      --success: #37e79a;
+      --warning: #ffd166;
+      --danger: #ff5c8a;
+      --border: rgba(255, 255, 255, 0.14);
+      --shadow: 0 24px 90px rgba(0, 0, 0, 0.35);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Tajawal', sans-serif;
-            user-select: none;
-        }
+    * { box-sizing: border-box; }
 
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-pure);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            min-height: 100vh;
-            padding: 15px;
-            overflow-x: hidden;
-        }
+    html { scroll-behavior: smooth; }
 
-        body.hud-green-vision {
-            filter: sepia(100%) hue-rotate(90deg) brightness(90%) contrast(120%);
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Tajawal", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(62, 231, 255, 0.28), transparent 30%),
+        radial-gradient(circle at 84% 16%, rgba(139, 92, 246, 0.26), transparent 28%),
+        linear-gradient(145deg, #030712 0%, var(--bg) 48%, #08152a 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
 
-        body.monochrome-punish {
-            filter: grayscale(100%) brightness(80%);
-        }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    }
 
-        /* حاوية النواة الإمبراطورية الكبرى */
-        .core-empire-container {
-            position: relative;
-            width: 100%;
-            max-width: 700px;
-            background: var(--surface-card);
-            border: 2px solid rgba(0, 240, 255, 0.1);
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 0 50px rgba(0,0,0,0.9), inset 0 0 20px rgba(0, 240, 255, 0.05);
-        }
+    a { color: inherit; text-decoration: none; }
 
-        /* محرك الرادار والشبكة السيبرانية في الخلفية */
-        .radar-ambient-grid {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border-radius: 18px;
-            pointer-events: none;
-            z-index: 0;
-            background-image: linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
-            background-size: 20px 20px;
-            background-position: center;
-        }
+    .container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
 
-        .quantum-ambient-glow {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border-radius: 18px;
-            pointer-events: none;
-            z-index: 0;
-            background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.05) 0%, rgba(0,0,0,0) 70%);
-            transition: background 0.8s ease;
-        }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(3, 7, 18, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
 
-        header, section, footer {
-            position: relative;
-            z-index: 2;
-        }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 0;
+    }
 
-        /* الرأس التكتيكي الممتاز */
-        .tactical-header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
-            padding-bottom: 15px;
-        }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 16px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 36px rgba(62, 231, 255, 0.34);
+    }
 
-        .system-logo {
-            font-size: 3.2rem;
-            display: inline-block;
-            filter: drop-shadow(0 0 15px var(--neon-blue));
-            animation: radar-pulse 3s infinite alternate;
-            cursor: pointer;
-        }
+    .nav-links { display: flex; align-items: center; gap: 18px; color: var(--muted); font-weight: 700; }
+    .nav-links a:hover { color: var(--primary); }
 
-        @keyframes radar-pulse {
-            0% { transform: scale(1); filter: drop-shadow(0 0 5px var(--neon-blue)); }
-            100% { transform: scale(1.05); filter: drop-shadow(0 0 20px var(--neon-blue)); }
-        }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      color: #03111d;
+      background: linear-gradient(135deg, var(--primary), var(--success));
+      box-shadow: 0 16px 40px rgba(62, 231, 255, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 52px rgba(62, 231, 255, 0.28); }
+    .btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
 
-        .system-title {
-            font-size: 2.3rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #fff, var(--neon-blue), var(--neon-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .hero { padding: 86px 0 52px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 9px 14px; border: 1px solid var(--border); border-radius: 999px;
+      color: var(--primary); background: rgba(62, 231, 255, 0.08); font-weight: 800;
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 5.7rem); line-height: 1; margin: 22px 0 18px; letter-spacing: -1.6px; }
+    .gradient-text { background: linear-gradient(135deg, #fff, var(--primary), #c4b5fd); -webkit-background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.85; max-width: 720px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .stat, .panel, .feature, .step, .ai-card, .upload-box {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+    .stat { padding: 18px; }
+    .stat strong { display: block; font-size: 1.7rem; color: var(--primary); }
+    .stat span { color: var(--muted); font-weight: 700; }
 
-        .system-version {
-            font-size: 0.75rem;
-            color: var(--tech-silver);
-            font-family: monospace;
-            letter-spacing: 4px;
-            display: block;
-            margin-top: 5px;
-        }
+    .builder-card { padding: 18px; position: relative; overflow: hidden; }
+    .builder-card::before { content: ""; position: absolute; inset: -80px -120px auto auto; width: 250px; height: 250px; border-radius: 50%; background: rgba(62, 231, 255, 0.18); filter: blur(10px); }
+    .phone-preview { width: min(310px, 100%); margin: 14px auto 0; border: 12px solid #111827; border-radius: 38px; min-height: 570px; background: linear-gradient(180deg, #f9fbff, #e8f1ff); color: #0f172a; overflow: hidden; position: relative; box-shadow: 0 28px 70px rgba(0,0,0,.4); }
+    .phone-top { height: 78px; background: linear-gradient(135deg, var(--secondary), var(--primary)); color: white; padding: 24px 18px; font-weight: 900; }
+    .phone-body { padding: 18px; display: grid; gap: 12px; }
+    .phone-block { height: 84px; border-radius: 18px; background: #fff; box-shadow: 0 12px 24px rgba(15,23,42,.08); padding: 14px; }
+    .phone-line { height: 10px; border-radius: 999px; background: #dbeafe; margin: 8px 0; }
 
-        /* لوحة الورد اليومي والروحانيات لإنزال البركة */
-        .barakah-spiritual-node {
-            background: rgba(255, 215, 0, 0.03);
-            border: 1px dashed rgba(255, 215, 0, 0.2);
-            border-radius: 12px;
-            padding: 10px;
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-        }
-        .barakah-spiritual-node input[type="checkbox"] {
-            width: 18px; height: 18px; cursor: pointer;
-        }
+    .section { padding: 54px 0; }
+    .section-title { text-align: center; margin-bottom: 28px; }
+    .section-title h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin: 0 0 12px; }
+    .section-title p { color: var(--muted); margin: 0 auto; max-width: 760px; font-size: 1.1rem; line-height: 1.8; }
 
-        /* العداد الملحمي الصارم لـ يونيو */
-        .epic-countdown-module {
-            background: rgba(255, 0, 85, 0.04);
-            border: 1px solid rgba(255, 0, 85, 0.15);
-            border-radius: 12px;
-            padding: 12px;
-            margin-top: 15px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #ff4d88;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        #countdown-timer {
-            font-family: monospace;
-            font-size: 1.1rem;
-            color: var(--text-pure);
-            letter-spacing: 1px;
-            text-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
-        }
+    .upload-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .upload-box { padding: 24px; min-height: 190px; display: flex; flex-direction: column; gap: 12px; }
+    .upload-box .icon { font-size: 2.2rem; }
+    .upload-box h3, .feature h3, .step h3, .ai-card h3 { margin: 0; font-size: 1.35rem; }
+    .upload-box p, .feature p, .step p, .ai-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .input-row { display: flex; gap: 8px; margin-top: auto; }
+    input, select {
+      width: 100%; border: 1px solid var(--border); outline: 0; color: var(--text);
+      background: rgba(3,7,18,.44); border-radius: 14px; padding: 13px; font-family: inherit;
+    }
 
-        /* شبكة القياسات والمؤشرات الحية المتقدمة */
-        .live-metrics-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .feature { padding: 22px; }
+    .feature .badge { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: rgba(62,231,255,.12); color: var(--primary); font-size: 1.55rem; margin-bottom: 14px; }
 
-        @media (min-width: 600px) {
-            .live-metrics-grid { grid-template-columns: 1fr 1fr; }
-        }
+    .workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+    .step { padding: 24px; position: relative; overflow: hidden; }
+    .step::before { counter-increment: step; content: "0" counter(step); color: rgba(62,231,255,.18); font-size: 4.2rem; font-weight: 900; position: absolute; left: 18px; top: -4px; }
 
-        .metric-card {
-            background: var(--surface-inner);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            border-radius: 14px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ai-card { padding: 24px; display: grid; gap: 12px; }
+    .ai-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { padding: 9px 12px; border-radius: 999px; background: rgba(255,255,255,.1); color: #dbeafe; border: 1px solid var(--border); font-weight: 700; }
 
-        .clock-face {
-            font-size: 2.5rem;
-            font-weight: 900;
-            text-align: center;
-            font-family: monospace;
-            color: var(--neon-blue);
-            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
-        }
+    .console { padding: 24px; background: #030712; border-radius: 24px; border: 1px solid var(--border); direction: ltr; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #b7f7d1; box-shadow: var(--shadow); }
+    .console div { margin: 10px 0; }
+    .console .ok { color: var(--success); }
+    .console .warn { color: var(--warning); }
 
-        /* لوحة الأداء الحربي G-Force و Supercruise */
-        .cockpit-performance-panel {
-            display: flex;
-            justify-content: space-between;
-            background: rgba(0,0,0,0.4);
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 8px;
-            font-size: 0.75rem;
-            font-family: monospace;
-            border: 1px solid rgba(255,255,255,0.02);
-        }
-        .perf-val { color: var(--neon-green); font-weight: 700; }
+    .cta { text-align: center; padding: 46px; border-radius: 34px; background: linear-gradient(135deg, rgba(62,231,255,.16), rgba(139,92,246,.18)); border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .cta h2 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.2rem); }
+    .cta p { color: var(--muted); line-height: 1.8; max-width: 720px; margin: 0 auto 24px; }
+    footer { padding: 34px 0; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
 
-        /* شريط بنك البركة والمستويات */
-        .barakah-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            margin-bottom: 5px;
-        }
-        .xp-display {
-            background: rgba(0, 240, 255, 0.1);
-            border: 1px solid var(--neon-blue);
-            color: var(--neon-blue);
-            font-family: monospace;
-            padding: 1px 8px;
-            border-radius: 10px;
-            font-weight: 700;
-        }
-        .barakah-progress-track {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 10px;
-            height: 10px;
-            overflow: hidden;
-            margin-bottom: 5px;
-        }
-        .barakah-progress-fill {
-            height: 100%; width: 0%;
-            background: linear-gradient(90deg, var(--neon-blue), var(--neon-gold));
-            box-shadow: 0 0 10px var(--neon-blue);
-            transition: width 0.3s ease;
-        }
-
-        /* صندوق قمرة القيادة للكتلة الفعالة */
-        .active-gear-viewport {
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.04), rgba(0,0,0,0.6));
-            border: 2px solid var(--neon-blue);
-            border-radius: 14px;
-            padding: 15px;
-            margin-bottom: 15px;
-            position: relative;
-        }
-        .gear-main-title {
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: #fff;
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .gear-strategy-desc {
-            font-size: 0.85rem;
-            color: var(--tech-silver);
-            line-height: 1.4;
-        }
-
-        /* قلعة حصن المهام المعزولة تكنولوجياً */
-        .task-quantum-fortress {
-            background: var(--surface-inner);
-            border: 1px solid rgba(0, 240, 255, 0.1);
-            border-radius: 14px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-        .fortress-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--tech-silver);
-            margin-bottom: 10px;
-            border-right: 3px solid var(--neon-blue);
-            padding-right: 8px;
-        }
-        .task-input-group {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .task-input-group input, .task-input-group select {
-            background: #000;
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 6px;
-            padding: 8px;
-            color: #fff;
-            font-size: 0.85rem;
-            outline: none;
-        }
-        .task-input-group input { flex: 2; }
-        .task-input-group select { flex: 1; color: var(--neon-gold); }
-        .task-input-group button {
-            background: var(--neon-blue); border: none; color: #000;
-            padding: 0 12px; border-radius: 6px; font-weight: 700; cursor: pointer;
-        }
-
-        .task-scroller { list-style: none; max-height: 180px; overflow-y: auto; }
-        .task-node {
-            display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.03);
-            padding: 8px 12px; border-radius: 6px; margin-bottom: 5px;
-        }
-        .task-node.done { opacity: 0.3; text-decoration: line-through; border-right-color: var(--neon-green); }
-        .task-meta-tags { display: flex; gap: 5px; font-size: 0.65rem; }
-        .tag-chem { color: var(--neon-gold); }
-        .tag-phys { color: var(--neon-blue); }
-        .tag-bio { color: var(--neon-green); }
-
-        /* مصفوفة التروس الفلكية الكلية */
-        .infrastructure-timeline { margin-bottom: 15px; }
-        .time-row {
-            display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.02);
-            border-radius: 10px; padding: 10px 15px; margin-bottom: 5px;
-        }
-        .time-row.active-row {
-            background: rgba(0, 240, 255, 0.04); border-color: rgba(0, 240, 255, 0.3);
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.05);
-        }
-        .row-title { font-weight: 700; font-size: 0.85rem; }
-        .row-subtitle { font-size: 0.7rem; color: var(--tech-silver); }
-        .row-badge {
-            font-family: monospace; font-size: 0.75rem; color: var(--neon-blue);
-            background: rgba(0, 240, 255, 0.05); padding: 2px 6px; border-radius: 4px;
-        }
-
-        /* مركز القيادة والتحكم التكتيكي العالي */
-        .command-center { display: flex; flex-direction: column; gap: 8px; }
-        .split-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .triple-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-        
-        .action-trigger {
-            background: var(--surface-inner); border: 1px solid rgba(255,255,255,0.05);
-            color: var(--text-pure); padding: 10px; border-radius: 8px;
-            font-size: 0.8rem; font-weight: 700; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 5px;
-            transition: all 0.2s;
-        }
-        .action-trigger:hover { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.15); }
-        
-        .trigger-focus.activated {
-            background: var(--neon-blue); color: #000; box-shadow: 0 0 15px var(--neon-blue);
-        }
-        .trigger-chaff.activated {
-            background: var(--neon-green); color: #000; box-shadow: 0 0 15px var(--neon-green);
-        }
-        .trigger-punish { background: rgba(255, 0, 85, 0.02); border-color: var(--neon-crimson); color: var(--neon-crimson); }
-        .trigger-punish:hover { background: var(--neon-crimson); color: #fff; }
-        
-        .trigger-alarm-kill {
-            background: #fff; color: #000; border: 2px solid var(--neon-green); font-weight: 900; display: none;
-        }
-
-        /* التوقيع الهندسي للمنظومة */
-        .architecture-signature {
-            margin-top: 15px; font-size: 0.7rem; color: var(--tech-silver); text-align: center; letter-spacing: 1px;
-        }
-        .architect-name { color: var(--neon-blue); font-weight: 700; }
-
-        /* صندوق المفكرة الطائرة والملاحظات الذكية (DNA/Chem Log) */
-        .floating-notes-box {
-            background: var(--surface-inner); border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 10px; padding: 10px; margin-top: 15px;
-        }
-        .floating-notes-box textarea {
-            width: 100%; background: #000; border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 6px; padding: 8px; color: #fff; font-size: 0.8rem; resize: vertical; outline: none;
-        }
-
-        /* صندوق السجل الأسود للحوادث والتشتت */
-        .black-box-logger {
-            background: #000; border: 1px dashed rgba(255, 0, 85, 0.2);
-            border-radius: 8px; padding: 8px; margin-top: 10px; font-family: monospace; font-size: 0.65rem; color: #ff4d88;
-            max-height: 60px; overflow-y: auto;
-        }
-
-        /* الأنيميشن الاهتزازي الميكانيكي للهيكل */
-        .system-vibration { animation: hard-shake 0.3s linear infinite; }
-        @keyframes hard-shake {
-            0% { transform: translate(0,0); }
-            25% { transform: translate(-2px, 2px); }
-            50% { transform: translate(2px, -2px); }
-            75% { transform: translate(-1px, -1px); }
-            100% { transform: translate(1px, 1px); }
-        }
-    </style>
+    @media (max-width: 980px) {
+      .hero-grid, .ai-grid { grid-template-columns: 1fr; }
+      .features, .workflow { grid-template-columns: repeat(2, 1fr); }
+      .upload-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 620px) {
+      .stats, .features, .workflow { grid-template-columns: 1fr; }
+      .hero { padding-top: 52px; }
+      .phone-preview { min-height: 480px; }
+      .input-row { flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-
-    <main class="core-empire-container" id="system-root">
-        <div class="radar-ambient-grid"></div>
-        <div class="quantum-ambient-glow" id="dynamic-glow"></div>
-
-        <!-- الرأس التكتيكي للمستعمرة البرمجية -->
-        <header class="tactical-header">
-            <div class="system-logo" id="logo-node" title="اضغط لتغيير الفلتر البصري الليلي HUD">🦅</div>
-            <h1 class="system-title">الْوَقْتُ النَّبَوِيُّ</h1>
-            <span class="system-version">CYBERNETIC EMPIRE EM ENGINE v5.0</span>
-            
-            <!-- ميزة ثغر الورد المعين لإنزال البركة فورا في الوقت -->
-            <div class="barakah-spiritual-node">
-                <span>🕋 ثغر الورد القرآني المعين والأذكار اليومية الأساسية:</span>
-                <input type="checkbox" id="spiritual-sync-check" title="شحن بركة اليوم الفورية (+50 XP)">
-            </div>
-
-            <div class="epic-countdown-module">
-                <span>⏱️ ليزر العد التنازلي الحرج لملحمة يونيو الحاسمة:</span>
-                <span id="countdown-timer">00:00:00:00</span>
-            </div>
-        </header>
-
-        <!-- شبكة القياسات والمؤشرات الحية لقمرة القيادة -->
-        <section class="live-metrics-grid">
-            <div class="metric-card">
-                <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--tech-silver);">
-                    <span>⚙️ المحرك الكمي الفلكي المدمج</span>
-                    <span style="color: var(--neon-green);" id="engine-status">CONNECTED</span>
-                </div>
-                <div class="clock-face" id="live-digital-clock">00:00:00 م</div>
-                
-                <!-- لوحة أداء المقاتلة الجينية المتكاملة -->
-                <div class="cockpit-performance-panel">
-                    <div>G-LOAD (الضغط الدراسي): <span id="g-load-val" class="perf-val">1.0G</span></div>
-                    <div>SUPERCRUISE (سرعة الإنجاز): <span id="cruise-speed-val" class="perf-val">0 m/m</span></div>
-                </div>
-                <div style="text-align: center; font-size: 0.8rem; margin-top: 5px;">
-                    🔥 سلاسل الثبات المتتالي القتالي: <span id="streak-count" style="color: var(--neon-green); font-weight:700;">0</span> أيام
-                </div>
-            </div>
-
-            <!-- لوحة بنك البركة والمستويات والمخزن الجيني -->
-            <div class="metric-card">
-                <div>
-                    <div class="barakah-meta">
-                        <span>🌟 مخزن البركة والالتزام الهيدروليكي</span>
-                        <div class="xp-display"><span id="xp-pool">0</span> XP</div>
-                    </div>
-                    <div class="barakah-progress-track">
-                        <div class="barakah-progress-fill" id="xp-progress-bar"></div>
-                    </div>
-                    <div style="font-size: 0.75rem; color: var(--tech-silver);">
-                        رتبة الطيران العسكري الحالية: <span id="rank-title" style="color:#fff; font-weight:700;">مُرابط مستجد</span>
-                    </div>
-                </div>
-                <div style="display: flex; gap: 5px; font-size: 0.65rem; margin-top: 5px; color: var(--neon-gold);" id="badges-row">
-                    <!-- الأوسمة الجينية تنبثق هنا ديناميكياً -->
-                </div>
-            </div>
-        </section>
-
-        <!-- نافذة الترس الزمني الفعال وقمرة القيادة -->
-        <section class="active-gear-viewport" id="gear-viewport">
-            <div style="font-size: 0.7rem; color: var(--neon-blue); font-family: monospace; margin-bottom: 3px;">
-                ACTIVE KINETIC BLOCK COMMAND
-            </div>
-            <h2 class="gear-main-title" id="gear-block-title">جاري استدعاء مصفوفة الوقت...</h2>
-            <p class="gear-strategy-desc" id="gear-block-desc">يتم فحص النطاق الزمني الحالي ومزامنة خلايا الذاكرة اللامركزية.</p>
-        </section>
-
-        <!-- ثغور المهام المستقلة والمعزولة تكنولوجياً لكل كتلة -->
-        <section class="task-quantum-fortress">
-            <h3 class="fortress-title">🎯 ثغور وعينات الكتلة النشطة (معزولة عن بقية اليوم تفادياً للتشتت)</h3>
-            <div class="task-input-group">
-                <input type="text" id="fortress-input" placeholder="ادخل الدرس المستهدف أو الثغر المراد شحنه الحين...">
-                <select id="fortress-branch-tag">
-                    <option value="GEN">عام</option>
-                    <option value="PHY">فيزياء ⚛️</option>
-                    <option value="CHM">كيمياء 🧪</option>
-                    <option value="BIO">أحياء 🧬</option>
-                </select>
-                <button id="fortress-add-btn">شحن</button>
-            </div>
-            <ul class="task-scroller" id="fortress-list-container"></ul>
-        </section>
-
-        <!-- جدول الكتل والتروس الزمنية الثابتة الفلكية -->
-        <section class="infrastructure-timeline" id="timeline-matrix">
-            <div class="time-row" id="block-sahar">
-                <div style="display:flex; flex-direction:column;">
-                    <span class="row-title">🌅 كتلة السَّحَرِ الفائقة</span>
-                    <span class="row-subtitle">المواد العميقة، الفيزياء الحديثة، والروابط المعقدة</span>
-                </div>
-                <div class="row-badge">02:00 ص - 05:00 ص</div>
-            </div>
-            <div class="time-row" id="block-bakoor">
-                <div style="display:flex; flex-direction:column;">
-                    <span class="row-title">✨ كتلة البُكُورِ المباركة</span>
-                    <span class="row-subtitle">الاستيعاب الأقصى، الحفظ الجيني، وتثبيت الأوراد</span>
-                </div>
-                <div class="row-badge">05:00 ص - 09:00 ص</div>
-            </div>
-            <div class="time-row" id="block-doha">
-                <div style="display:flex; flex-direction:column;">
-                    <span class="row-title">☀️ كتلة الضُّحَى الذهبية</span>
-                    <span class="row-subtitle">الكيمياء العضوية، طحن الامتحانات الشاملة والحل الطويل</span>
-                </div>
-                <div class="row-badge">09:00 ص - 02:00 م</div>
-            </div>
-            <div class="time-row" id="block-hajra">
-                <div style="display:flex; flex-direction:column;">
-                    <span class="row-title">💤 كتلة الهَاجِرَةِ لترميم الخلايا</span>
-                    <span class="row-subtitle">قيلولة استراتيجية لإعادة شحن الدوبامين وتوازن السيالات</span>
-                </div>
-                <div class="row-badge">02:00 م - 05:00 م</div>
-            </div>
-            <div class="time-row" id="block-samar">
-                <div style="display:flex; flex-direction:column;">
-                    <span class="row-title">🌙 كتلة السَّمَرِ وتأمين الغد</span>
-                    <span class="row-subtitle">مراجعات سريعة خفيفة والنوم الصارم لتأمين الاستيقاظ القادم</span>
-                </div>
-                <div class="row-badge">05:00 م - 02:00 ص</div>
-            </div>
-        </section>
-
-        <!-- لوحة القيادة العليا والتحكم والبروتوكولات التكتيكية -->
-        <footer class="command-center">
-            <div class="split-buttons">
-                <button class="action-trigger" id="cmd-emergency" style="border-color: rgba(255,215,0,0.3);">
-                    <span>🚨</span> خوارزمية الاضطرار والدروس الخارجية
-                </button>
-                <button class="action-trigger trigger-focus" id="cmd-focus">
-                    <span>👁️</span> <span id="focus-status-text">تفعيل العزل السيبراني الفائق</span>
-                </button>
-            </div>
-
-            <div class="triple-buttons">
-                <button class="action-trigger trigger-chaff" id="cmd-chaff-noise" title="توليد ضوضاء بيضاء لمحاكاة قمرة القيادة لحجب الصوت">
-                    🎵 تشويش المحرك
-                </button>
-                <button class="action-trigger" id="cmd-eject" style="color:var(--neon-gold); border-color:var(--neon-gold);">
-                    🚀 مقعد القذف
-                </button>
-                <button class="action-trigger" id="cmd-export-backup" title="حفظ نسخة احتياطية من كود بياناتك">
-                    💾 نسخ احتياطي
-                </button>
-            </div>
-
-            <button class="action-trigger trigger-punish" id="cmd-punish">
-                💀 غلبني النوم / تشتت ذهني خطير (تفعيل بروتوكول العقوبة الصارم والخصم الفوري)
-            </button>
-            
-            <button class="action-trigger trigger-alarm-kill" id="cmd-kill-alarm">
-                🛑 إيقاف منبه ماخ السمعي لانتقال الكتلة الزمنية الحالية
-            </button>
-        </footer>
-
-        <!-- درج المفكرة الطائرة والمستنسخات السريعة لقوانين الكيمياء والفيزياء -->
-        <section class="floating-notes-box">
-            <div style="font-size:0.75rem; color:var(--tech-silver); margin-bottom:5px;">📝 مستنسخ الـ RNA السريع (مفكرة طائرة لجمع القوانين والصيغ والصفحات الحرج غلقها):</div>
-            <textarea id="sys-floating-memo" rows="2" placeholder="اكتب هنا القوانين المستهدفة، أرقام المسائل الصعبة، أو شفرات الحفظ الفورية..."></textarea>
-        </section>
-
-        <!-- الصندوق الأسود لتسجيل المخالفات والحوادث للدراسة اللاحقة -->
-        <div class="black-box-logger" id="black-box-display">
-            [BLACK BOX LOG READY] - المنظومة مستقرة بالكامل بانتظار إقلاع الطائرة...
-        </div>
-    </main>
-
-    <div class="architecture-signature">
-        هندسة وتطوير البنية الأساسية اللامركزية: <span class="architect-name">المهندس حسن الشريف</span> &copy; 2026
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="AppForge AI">
+        <span class="brand-icon">🚀</span>
+        <span>AppForge AI</span>
+      </a>
+      <div class="nav-links" aria-label="روابط رئيسية">
+        <a href="#sources">طرق الإنشاء</a>
+        <a href="#features">التكاملات</a>
+        <a href="#ai">الذكاء الاصطناعي</a>
+        <a href="#workflow">آلية العمل</a>
+      </div>
+      <a class="btn" href="#start">ابدأ الآن</a>
     </div>
+  </nav>
 
-    <!-- ==========================================================================
-       المحرك البرمجي والحسابي للإمبراطورية السيبرانية (The Quantum Chrono Engine)
-       ========================================================================== -->
-    <script>
-        // تعريف كتل الطاقة والمجموعات الفلكية بدقة متناهية
-        const KINETIC_BLOCKS = {
-            sahar: { name: "كتلة السَّحَرِ الفائقة 🌅", desc: "🧠 ركز على الأجزاء الأكثر تعقيداً في الفيزياء الحديثة والمسائل الكهروضوئية. الاستيعاب العصبى في أقصى طاقته التخزينية المباشرة.", start: 2, end: 5, color: "rgba(0, 240, 255, 0.2)" },
-            bakoor: { name: "كتلة البُكُورِ المباركة ✨", desc: "🧬 وقت الحفظ الجيني الخالص للأحياء والجيولوجيا والمفاهيم الكيميائية الأساسية مع مراجعة الورد القرآني لإنزال بركة اليوم.", start: 5, end: 9, color: "rgba(57, 255, 20, 0.15)" },
-            doha: { name: "كتلة الضُّحَى الذهبية ☀️", desc: "🧪 طحن قطاعات الكيمياء العضوية بالكامل، وحل الامتحانات الشاملة والمسائل المركبة الطويلة التي تحتاج مجهود عضلي وذهني.", start: 9, end: 14, color: "rgba(255, 215, 0, 0.15)" },
-            hajra: { name: "كتلة الهَاجِرَةِ لترميم الخلايا 💤", desc: "🛌 قيلولة استراتيجية مشحونة لإعادة شحن هرمونات الدوبامين، وترميم السيالات العصبية وتجهيز العقل للملحمة المسائية.", start: 14, end: 17, color: "rgba(255, 165, 0, 0.15)" },
-            samar: { name: "كتلة السَّمَرِ وتأمين الغد 🌙", desc: "📚 مراجعات نهائية خفيفة، حل ثغرات سريعة، ثم النوم الصارم والمبكر لتأمين استيقاظ كتلة السحر القادمة بقوة النسر.", start: 17, end: 2, color: "rgba(112, 132, 158, 0.15)" }
-        };
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">✨ منصة عربية عالمية لبناء التطبيقات دون كود</span>
+          <h1>حوّل أي موقع أو ملف HTML إلى <span class="gradient-text">تطبيق Android و iOS</span> خلال دقائق.</h1>
+          <p class="lead">منصة ذكية ومتطورة تجمع إنشاء التطبيقات من رابط الموقع، رفع ملفات ZIP، الاستيراد من GitHub، إدارة الملفات، التحديث التلقائي، وإعادة البناء بضغطة واحدة مع أدوات ذكاء اصطناعي لتحسين تجربة التطبيق ونشره بثقة.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#start">إنشاء تطبيق جديد</a>
+            <a class="btn secondary" href="#features">استكشاف الإمكانيات</a>
+          </div>
+          <div class="stats" aria-label="إحصائيات المنصة">
+            <div class="stat"><strong>3</strong><span>مصادر إدخال: رابط، ZIP، GitHub</span></div>
+            <div class="stat"><strong>1</strong><span>ضغطة لإعادة البناء والنشر</span></div>
+            <div class="stat"><strong>∞</strong><span>واجهة تدعم لغات العالم</span></div>
+          </div>
+        </div>
 
-        // الكاش البرمجي لعناصر الواجهة (DOM Element Cache)
-        const clockUI = document.getElementById('live-digital-clock');
-        const countdownUI = document.getElementById('countdown-timer');
-        const gearTitleUI = document.getElementById('gear-block-title');
-        const gearDescUI = document.getElementById('gear-block-desc');
-        const glowUI = document.getElementById('dynamic-glow');
-        const xpPoolUI = document.getElementById('xp-pool');
-        const xpBarUI = document.getElementById('xp-progress-bar');
-        const rankUI = document.getElementById('rank-title');
-        const streakUI = document.getElementById('streak-count');
-        const taskInputUI = document.getElementById('fortress-input');
-        const taskTagUI = document.getElementById('fortress-branch-tag');
-        const taskAddBtnUI = document.getElementById('fortress-add-btn');
-        const taskContainerUI = document.getElementById('fortress-list-container');
-        const killAlarmBtnUI = document.getElementById('cmd-kill-alarm');
-        const rootUI = document.getElementById('system-root');
-        const memoUI = document.getElementById('sys-floating-memo');
-        const blackBoxUI = document.getElementById('black-box-display');
-        const gLoadUI = document.getElementById('g-load-val');
-        const cruiseUI = document.getElementById('cruise-speed-val');
-        const spiritualCheckUI = document.getElementById('spiritual-sync-check');
-        const badgesRowUI = document.getElementById('badges-row');
-        const logoNodeUI = document.getElementById('logo-node');
+        <div class="panel builder-card" id="start">
+          <span class="eyebrow">لوحة بناء ذكية</span>
+          <div class="input-row" style="margin:16px 0;">
+            <input id="appSource" type="url" placeholder="https://example.com" value="https://example.com" aria-label="رابط الموقع">
+            <button class="btn" id="buildBtn">بناء</button>
+          </div>
+          <div class="phone-preview" aria-label="معاينة تطبيق الهاتف">
+            <div class="phone-top" id="previewTitle">تطبيق موقعي</div>
+            <div class="phone-body">
+              <div class="phone-block"><div class="phone-line" style="width:72%"></div><div class="phone-line" style="width:44%"></div></div>
+              <div class="phone-block"><div class="phone-line" style="width:84%"></div><div class="phone-line" style="width:58%"></div></div>
+              <div class="phone-block"><div class="phone-line" style="width:64%"></div><div class="phone-line" style="width:76%"></div></div>
+              <button class="btn" style="width:100%;">فتح داخل التطبيق</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        // إدارة المتغيرات وحالة الذاكرة المحلية اللامركزية (State Manager)
-        let totalXP = parseInt(localStorage.getItem('sys_v5_xp')) || 0;
-        let activeStreak = parseInt(localStorage.getItem('sys_v5_streak')) || 0;
-        let lastDateStamp = localStorage.getItem('sys_v5_date') || "";
-        let currentBlockKey = "";
-        let isolationMode = false;
-        let whiteNoiseNode = null;
-        let webAudioCtx = null;
-        let alarmInterval = null;
-        let completedTasksCounter = 0;
-        let totalMinutesElapsed = 0;
+    <section class="section container" id="sources">
+      <div class="section-title"><h2>ابدأ من المصدر المناسب لك</h2><p>سواء كان لديك موقع منشور، مشروع HTML مضغوط، أو مستودع GitHub، ستقوم المنصة بتحويله إلى مشروع تطبيق جاهز للإدارة والبناء.</p></div>
+      <div class="upload-grid">
+        <article class="upload-box"><span class="icon">🌐</span><h3>إنشاء من رابط الموقع</h3><p>أدخل رابط موقعك لتحصل على WebView احترافي مع إعدادات التنقل، شاشة تحميل، ودعم الروابط الخارجية.</p><div class="input-row"><input placeholder="رابط الموقع"><button class="btn secondary">تحقق</button></div></article>
+        <article class="upload-box"><span class="icon">📦</span><h3>رفع ملفات ZIP أو HTML</h3><p>ارفع مشروعك الثابت، عدّل الملفات من لوحة الإدارة، ثم أعد بناء التطبيق فوراً.</p><div class="input-row"><input type="file" aria-label="رفع ملف ZIP"><button class="btn secondary">رفع</button></div></article>
+        <article class="upload-box"><span class="icon">🐙</span><h3>الاستيراد من GitHub</h3><p>اربط المستودع، اسحب آخر نسخة، وفعّل التحديثات التلقائية عند كل إصدار جديد.</p><div class="input-row"><input placeholder="owner/repo"><button class="btn secondary">ربط</button></div></article>
+      </div>
+    </section>
 
-        // 1. نظام هندسة الترددات السمعية المركبة (Polyphonic Web Audio Synthesizer)
-        function generateAudioTone(frequency, type, duration) {
-            try {
-                if (!webAudioCtx) webAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                let osc = webAudioCtx.createOscillator();
-                let gainNode = webAudioCtx.createGain();
-                osc.type = type;
-                osc.frequency.value = frequency;
-                osc.connect(gainNode);
-                gainNode.connect(webAudioCtx.destination);
-                osc.start();
-                gainNode.gain.setValueAtTime(0.2, webAudioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.001, webAudioCtx.currentTime + duration);
-                osc.stop(webAudioCtx.currentTime + duration);
-            } catch(e) { console.log("Audio contexts pending verification."); }
-        }
+    <section class="section container" id="features">
+      <div class="section-title"><h2>كل أدوات التطبيق في مكان واحد</h2><p>تكاملات جاهزة وإعدادات مرنة لتجهيز التطبيق للإطلاق التجاري والتحليلي والتسويقي.</p></div>
+      <div class="features">
+        <article class="feature"><div class="badge">💰</div><h3>AdMob</h3><p>إدارة وحدات الإعلانات، البانر، البينية، والمكافآت مع إعدادات آمنة لكل منصة.</p></article>
+        <article class="feature"><div class="badge">🔥</div><h3>Firebase</h3><p>تحليلات، إشعارات، Crashlytics، وإعدادات مشاريع Android و iOS من لوحة واحدة.</p></article>
+        <article class="feature"><div class="badge">🔔</div><h3>OneSignal</h3><p>رسائل دفع ذكية، تقسيم المستخدمين، وجدولة الحملات التسويقية.</p></article>
+        <article class="feature"><div class="badge">🗂️</div><h3>إدارة الملفات</h3><p>محرر ملفات، معاينة مباشرة، نسخ احتياطي، وتتبع للتغييرات قبل البناء.</p></article>
+        <article class="feature"><div class="badge">🔁</div><h3>تحديث تلقائي</h3><p>اسحب تغييرات الموقع أو المستودع وادفعها للتطبيق دون إعادة إعداد المشروع.</p></article>
+        <article class="feature"><div class="badge">⚙️</div><h3>إعادة بناء بضغطة</h3><p>أنشئ نسخ APK و AAB و IPA مع سجل بناء واضح وحالات تنفيذ فورية.</p></article>
+        <article class="feature"><div class="badge">🌍</div><h3>دعم لغات العالم</h3><p>واجهة RTL/LTR، ترجمة عناصر التحكم، وتجهيز النصوص للأسواق العالمية.</p></article>
+        <article class="feature"><div class="badge">🛡️</div><h3>إعدادات نشر آمنة</h3><p>إدارة مفاتيح التوقيع، الصلاحيات، سياسة الخصوصية، وأذونات المتاجر.</p></article>
+      </div>
+    </section>
 
-        // 2. محاكي صوت محرك الطائرة والضوضاء البيضاء لحجب الصوت (Chaff White Noise Generator)
-        function toggleEngineWhiteNoise() {
-            if (whiteNoiseNode) {
-                whiteNoiseNode.stop();
-                whiteNoiseNode = null;
-                document.getElementById('cmd-chaff-noise').classList.remove('activated');
-                logToBlackBox("SYSTEM: تم إيقاف تشويش محرك المقاتلة والحجب السمعي.");
-                return;
-            }
-            try {
-                if (!webAudioCtx) webAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const bufferSize = 2 * webAudioCtx.sampleRate,
-                noiseBuffer = webAudioCtx.createBuffer(1, bufferSize, webAudioCtx.sampleRate),
-                output = noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    output[i] = Math.random() * 2 - 1;
-                }
-                whiteNoiseNode = webAudioCtx.createBufferSource();
-                whiteNoiseNode.buffer = noiseBuffer;
-                whiteNoiseNode.loop = true;
-                
-                let filter = webAudioCtx.createBiquadFilter();
-                filter.type = 'lowpass';
-                filter.frequency.value = 400; // صوت محرك طائرة منخفض وعميق لزيادة الدوبامين والتغطية
-                
-                let gain = webAudioCtx.createGain();
-                gain.gain.value = 0.15;
+    <section class="section container" id="ai">
+      <div class="section-title"><h2>ذكاء اصطناعي يختصر رحلة الإطلاق</h2><p>مساعدات إبداعية وتحليلية لتحسين موقعك وتجهيز أصول التطبيق والوصف التسويقي.</p></div>
+      <div class="ai-grid">
+        <article class="ai-card"><h3>استوديو الإبداع</h3><p>أنشئ أيقونات احترافية، شاشات بداية، لقطات متجر، وأوصاف تطبيق جذابة بعدة لغات.</p><div class="ai-tools"><span class="chip">مولد الأيقونات</span><span class="chip">Splash Screen</span><span class="chip">وصف المتجر</span><span class="chip">ترجمة ذكية</span></div></article>
+        <article class="ai-card"><h3>محلل الأداء والتحسين</h3><p>افحص سرعة الموقع، تجربة WebView، قابلية الوصول، SEO، وحجم الملفات مع اقتراحات قابلة للتنفيذ.</p><div class="console"><div>$ appforge analyze https://example.com</div><div class="ok">✓ performance score: 94%</div><div class="ok">✓ accessibility checks passed</div><div class="warn">! optimize hero image: save 420KB</div></div></article>
+      </div>
+    </section>
 
-                whiteNoiseNode.connect(filter);
-                filter.connect(gain);
-                gain.connect(webAudioCtx.destination);
-                
-                whiteNoiseNode.start();
-                document.getElementById('cmd-chaff-noise').classList.add('activated');
-                logToBlackBox("SYSTEM: تشغيل حجب الصوت ومحاكاة قمرة القيادة النفاثة فعال الحين.");
-            } catch(err) { alert("اضغط على أي مكان بالواجهة أولاً لتفعيل محرك الصوت."); }
-        }
+    <section class="section container" id="workflow">
+      <div class="section-title"><h2>آلية عمل واضحة من الفكرة إلى المتجر</h2><p>خطوات بسيطة تجعل المنصة مناسبة لأصحاب المواقع، الوكالات، والمتاجر الإلكترونية.</p></div>
+      <div class="workflow">
+        <article class="step"><h3>اختر المصدر</h3><p>رابط موقع، ملف ZIP، HTML، أو GitHub.</p></article>
+        <article class="step"><h3>خصص الهوية</h3><p>الأيقونة، شاشة البداية، الألوان، واللغات.</p></article>
+        <article class="step"><h3>فعّل التكاملات</h3><p>AdMob وFirebase وOneSignal والتحليلات.</p></article>
+        <article class="step"><h3>ابنِ وانشر</h3><p>APK/AAB/IPA مع إعادة بناء وتحديث تلقائي.</p></article>
+      </div>
+    </section>
 
-        document.getElementById('cmd-chaff-noise').addEventListener('click', toggleEngineWhiteNoise);
+    <section class="section container">
+      <div class="cta">
+        <h2>منصة متكاملة لبناء وإدارة التطبيقات بلا خبرة برمجية</h2>
+        <p>حوّل حضورك على الويب إلى تطبيقات أصلية قابلة للنشر، وأدر التحديثات والتكاملات والأصول الذكية من لوحة عربية حديثة تدعم التوسع العالمي.</p>
+        <a class="btn" href="#start">ابدأ تحويل موقعك الآن</a>
+      </div>
+    </section>
+  </main>
 
-        // 3. مسجل الصندوق الأسود للحوادث والتشتت والعمليات (Black Box Engine)
-        function logToBlackBox(message) {
-            const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
-            blackBoxUI.innerHTML = `[${timestamp}] ${message}<br>` + blackBoxUI.innerHTML;
-        }
+  <footer>
+    <div class="container">© 2026 AppForge AI — منصة تحويل المواقع وملفات HTML إلى تطبيقات Android و iOS.</div>
+  </footer>
 
-        // 4. نظام إدارة الأوسمة الجينية والمكافآت (Genetic Badges Hub)
-        function refreshGeneticBadges() {
-            badgesRowUI.innerHTML = "";
-            if (totalXP >= 100) badgesRowUI.innerHTML += `<span>🏅 صائد الفيزياء</span>`;
-            if (totalXP >= 400) badgesRowUI.innerHTML += `<span>🧪 مدمر العضوية</span>`;
-            if (totalXP >= 900) badgesRowUI.innerHTML += `<span>🧬 نسر السحر</span>`;
-            if (activeStreak >= 5) badgesRowUI.innerHTML += `<span>🔥 المرابط الحديدي</span>`;
-        }
+  <script>
+    const buildBtn = document.getElementById('buildBtn');
+    const appSource = document.getElementById('appSource');
+    const previewTitle = document.getElementById('previewTitle');
 
-        // 5. التحقق من متتاليات الأيام وسلاسل الثبات (Streak Verification Protocol)
-        function evaluateOperationalStreak() {
-            const todayStr = new Date().toDateString();
-            if (lastDateStamp !== todayStr) {
-                const yesterdayStr = new Date(Date.now() - 86400000).toDateString();
-                if (lastDateStamp === yesterdayStr) {
-                    activeStreak++;
-                } else if (lastDateStamp === "") {
-                    activeStreak = 1;
-                } else {
-                    activeStreak = 1;
-                    logToBlackBox("CRITICAL: تم رصد فجوة يومية وكسر سلسلة الثبات التكتيكي!");
-                }
-                localStorage.setItem('sys_v5_streak', activeStreak);
-                localStorage.setItem('sys_v5_date', todayStr);
-            }
-            streakUI.textContent = activeStreak;
-        }
-
-        // 6. مزامنة البيانات والـ XP والمستويات والبركة (Sync & Level Progression)
-        function updateApplicationMetrics() {
-            xpPoolUI.textContent = totalXP;
-            xpBarUI.style.width = `${Math.min(100, totalXP % 100)}%`;
-
-            if (totalXP < 150) rankUI.textContent = "مُرابط مستجد 🛡️";
-            else if (totalXP < 500) rankUI.textContent = "قاهر التشتت والملل ⚔️";
-            else if (totalXP < 1200) rankUI.textContent = "قائد الفيلق التعليمي 🦅";
-            else rankUI.textContent = "العلامة الفائق الأسطوري (النسر الذهبي الخالص) 🌟";
-
-            localStorage.setItem('sys_v5_xp', totalXP);
-            
-            // حساب وتحديث حمل الجاذبية G-Force الدراسي بناءً على عدد المهام المفتوحة بالكتلة
-            const openTasksCount = fetchBlockTasks().filter(t => !t.completed).length;
-            const calculatedG = (1.0 + (openTasksCount * 0.5)).toFixed(1);
-            gLoadUI.textContent = `${calculatedG}G`;
-            if(calculatedG > 3.0) gLoadUI.style.color = "var(--neon-crimson)";
-            else gLoadUI.style.color = "var(--neon-green)";
-
-            refreshGeneticBadges();
-        }
-
-        // 7. المحرك الفلكي الزمني الرئيسي وعزل المتداخلات (Astronomy Chrono-Engine)
-        function calculateActiveKineticBlock() {
-            const now = new Date();
-            clockUI.textContent = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-
-            const hour = now.getHours();
-            let matchedKey = 'samar'; // القيمة الافتراضية للكتلة العابرة لمنتصف الليل
-
-            for (const [key, conf] of Object.entries(KINETIC_BLOCKS)) {
-                if (conf.start < conf.end) {
-                    if (hour >= conf.start && hour < conf.end) { matchedKey = key; break; }
-                } else {
-                    if (hour >= conf.start || hour < conf.end) { matchedKey = key; break; }
-                }
-            }
-
-            if (currentBlockKey !== matchedKey) {
-                if (currentBlockKey !== "") {
-                    // إطلاق صوت إنذار انتقال الكتل التلقائي
-                    killAlarmBtnUI.style.display = "flex";
-                    alarmInterval = setInterval(() => {
-                        generateAudioTone(880, 'sawtooth', 0.3);
-                    }, 1000);
-                    logToBlackBox(`⚠️ COCKPIT: انتقال زمني حرج! تم رصد الخروج من كتلة والدخول في ${KINETIC_BLOCKS[matchedKey].name}`);
-                }
-                currentBlockKey = matchedKey;
-                
-                const blockInfo = KINETIC_BLOCKS[currentBlockKey];
-                gearTitleUI.textContent = blockInfo.name;
-                gearDescUI.textContent = blockInfo.desc;
-                
-                if (!isolationMode) {
-                    glowUI.style.background = `radial-gradient(circle at 50% 0%, ${blockInfo.color} 0%, rgba(0,0,0,0) 75%)`;
-                }
-
-                document.querySelectorAll('.time-row').forEach(r => r.classList.remove('active-row'));
-                const activeRow = document.getElementById(`block-${currentBlockKey}`);
-                if (activeRow) activeRow.classList.add('active-row');
-                
-                renderBlockTasks();
-                updateApplicationMetrics();
-            }
-        }
-
-        killAlarmBtnUI.addEventListener('click', () => {
-            clearInterval(alarmInterval);
-            killAlarmBtnUI.style.display = "none";
-            generateAudioTone(440, 'sine', 0.5);
-        });
-
-        // 8. هندسة الكتل المستقلة وعزل وإدارة المهام (Isolated Tasks Fortress)
-        function fetchBlockTasks() {
-            return JSON.parse(localStorage.getItem(`sys_v5_tasks_${currentBlockKey}`)) || [];
-        }
-
-        function saveBlockTasks(tasks) {
-            localStorage.setItem(`sys_v5_tasks_${currentBlockKey}`, JSON.stringify(tasks));
-        }
-
-        function renderBlockTasks() {
-            taskContainerUI.innerHTML = "";
-            const tasks = fetchBlockTasks();
-            tasks.forEach((task, index) => {
-                const li = document.createElement('li');
-                li.className = `task-node ${task.completed ? 'done' : ''}`;
-                
-                let branchGlow = 'tag-chem';
-                if(task.tag === 'PHY') branchGlow = 'tag-phys';
-                if(task.tag === 'BIO') branchGlow = 'tag-bio';
-
-                li.innerHTML = `
-                    <div>
-                        <span class="${branchGlow}" style="font-family:monospace; margin-left:8px;">[${task.tag}]</span>
-                        <span>${task.text}</span>
-                    </div>
-                    <input type="checkbox" ${task.completed ? 'checked' : ''} data-id="${index}">
-                `;
-                taskContainerUI.appendChild(li);
-            });
-        }
-
-        taskAddBtnUI.addEventListener('click', () => {
-            const rawText = taskInputUI.value.trim();
-            if (!rawText) return;
-            const tasks = fetchBlockTasks();
-            tasks.push({ text: rawText, tag: taskTagUI.value, completed: false });
-            saveBlockTasks(tasks);
-            taskInputUI.value = "";
-            renderBlockTasks();
-            updateApplicationMetrics();
-            generateAudioTone(600, 'sine', 0.1);
-            logToBlackBox(`WEAPON: تم شحن ثغرة دراسية جديدة بنجاح [${taskTagUI.value}]`);
-        });
-
-        taskContainerUI.addEventListener('change', (e) => {
-            if (e.target.hasAttribute('data-id')) {
-                const idx = e.target.getAttribute('data-id');
-                const tasks = fetchBlockTasks();
-                tasks[idx].completed = e.target.checked;
-                saveBlockTasks(tasks);
-                
-                if (e.target.checked) {
-                    completedTasksCounter++;
-                    const gained = isolationMode ? 40 : 20; // مضاعفة النقاط كلياً في وضع العزل
-                    totalXP += gained;
-                    generateAudioTone(987, 'sine', 0.2);
-                    logToBlackBox(`🎯 DESTROYED: تم تدمير وإغلاق الثغرة الدراسية بنجاح بنجاح. (+${gained} XP)`);
-                } else {
-                    totalXP = Math.max(0, totalXP - 20);
-                }
-                updateApplicationMetrics();
-                renderBlockTasks();
-            }
-        });
-
-        // 9. الأزرار التكتيكية الكبرى والبروتوكولات الصارمة (Operational Protocol Handlers)
-        document.getElementById('cmd-punish').addEventListener('click', () => {
-            rootUI.classList.add('system-vibration');
-            document.body.classList.add('monochrome-punish');
-            
-            setTimeout(() => {
-                rootUI.classList.remove('system-vibration');
-            }, 600);
-
-            generateAudioTone(70, 'sawtooth', 1.0);
-            totalXP = Math.max(0, totalXP - 60);
-            updateApplicationMetrics();
-            
-            logToBlackBox("💀 CRITICAL PENALTY: تفعيل بروتوكول العقوبة والخصم الفوري لـ 60 XP بسبب تشتت أو خمول عصبى.");
-            alert("💀 تم تفعيل بروتوكول العقوبة الصارم وهز هيكل القمرة البرمجي الحين!\n\n- تم خصم 60 نقطة بركة من رصيدك الحركي.\n- تحولت الشاشة للنمط الكئيب لتقييد الدوبامين البصري.\n- عقابك: حل امتحانات أو مذاكرة 45 دقيقة متواصلة بدون تحرك لتطهير المخالفة وعودة الألوان!");
-        });
-
-        document.getElementById('cmd-focus').addEventListener('click', () => {
-            isolationMode = !isolationMode;
-            const btn = document.getElementById('cmd-focus');
-            const txt = document.getElementById('focus-status-text');
-            
-            if (isolationMode) {
-                btn.classList.add('activated');
-                txt.textContent = "العزل السيبراني الفائق نشط الحين (XP x2)";
-                glowUI.style.background = `radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.3) 0%, rgba(0,0,0,0) 60%)`;
-                totalXP += 30;
-                generateAudioTone(523, 'triangle', 0.4);
-                logToBlackBox("STEALTH: تم تفعيل نمط التخفي والعزل السيبراني الفائق لحجب المشتتات ومضاعفة الأرباح.");
-            } else {
-                btn.classList.remove('activated');
-                txt.textContent = "تفعيل العزل السيبراني الفائق";
-                document.body.classList.remove('monochrome-punish'); // تفكيك العقوبة عند الرغبة بالبدء النظيف
-                currentBlockKey = "";
-                calculateActiveKineticBlock();
-            }
-            updateApplicationMetrics();
-        });
-
-        document.getElementById('cmd-emergency').addEventListener('click', () => {
-            generateAudioTone(330, 'sine', 0.3);
-            logToBlackBox("🚨 EMERGENCY: تفعيل هدنة الدروس والمحاضرات الخارجية وتجميد المؤشرات.");
-            alert("🚨 بروتوكول الدروس الخارجية نشط الآن.\n\nتم تجميد وحفظ جميع خطط الكتل الحالية بسلام. تحرك فوراً لدرسك الخارجي، ركز بكامل سيالاتك العصبية هناك، وعندما تعود فك التجميد بسلام.");
-        });
-
-        document.getElementById('cmd-eject').addEventListener('click', () => {
-            generateAudioTone(1200, 'sine', 0.8);
-            logToBlackBox("🚀 EJECTION: مقعد القذف الطارئ! تفعيل تمرين التنفس العسكري العاجل لمنع الانهيار.");
-            alert("🚀 مقعد القذف الطارئ تبرمج فوراً!\n\nتوقف عن كل شيء الحين. اغمض عينيك خذ شهيقاً لـ 4 ثواني، اكتمه لـ 4 ثواني، ثم زفيراً لـ 4 ثواني. كرر هذا مرتين ثم عد لقمرة القيادة فوراً.");
-        });
-
-        // نظام الحفظ والمزامنة السريعة للـ RNA والنسخ الاحتياطي
-        memoUI.addEventListener('input', () => {
-            localStorage.setItem('sys_v5_rna_memo', memoUI.value);
-        });
-
-        document.getElementById('cmd-export-backup').addEventListener('click', () => {
-            const backupData = { xp: totalXP, streak: activeStreak, memo: memoUI.value };
-            const enc = btoa(JSON.stringify(backupData));
-            logToBlackBox("💾 BACKUP: تم تكوين شفرة الاستعادة والنسخ الاحتياطي لبياناتك جينياً.");
-            alert(`احتفظ بكود النسخ الاحتياطي هذا لضمان عدم ضياع نقاطك بمتصفحك:\n\n${enc}`);
-        });
-
-        spiritualCheckUI.addEventListener('change', (e) => {
-            if(e.target.checked) {
-                totalXP += 50;
-                generateAudioTone(784, 'sine', 0.4);
-                logToBlackBox("🕋 SPIRITUAL: تم إنزال البركة في الوقت واليوم بفضل شحن ثغر الورد القرآني. (+50 XP)");
-            } else {
-                totalXP = Math.max(0, totalXP - 50);
-            }
-            updateApplicationMetrics();
-        });
-
-        // تغيير الفلاتر البصرية التكتيكية لراحة العين عبر اللوجو العلوي
-        logoNodeUI.addEventListener('click', () => {
-            document.body.classList.toggle('hud-green-vision');
-            generateAudioTone(1000, 'sine', 0.05);
-            logToBlackBox("HUD: تم تعديل وضع الرؤية البصرية الليلية لقمرة القيادة (HUD Toggle).");
-        });
-
-        // 10. محرك ليزر العد التنازلي الحرج لـ يونيو (Critical Countdown Core)
-        function runCriticalExamCountdown() {
-            const currentYear = new Date().getFullYear();
-            const examTarget = new Date(`June 1, ${currentYear} 09:00:00`).getTime();
-            
-            setInterval(() => {
-                const diff = examTarget - new Date().getTime();
-                if (diff <= 0) {
-                    countdownUI.textContent = "انطلقت المعركة العظمى والملحمة الكبرى الحين! انطلق يا نسر!";
-                    return;
-                }
-                const d = Math.floor(diff / 86400000);
-                const h = Math.floor((diff % 86400000) / 3600000);
-                const m = Math.floor((diff % 3600000) / 60000);
-                const s = Math.floor((diff % 60000) / 1000);
-                countdownUI.textContent = `${d} يوم، ${h} ساعة، ${m} دقيقة، ${s} ثانية`;
-            }, 1000);
-        }
-
-        // حساب سرعة المذاكرة والإنجاز النسبية (Supercruise Mach Calculation)
-        setInterval(() => {
-            totalMinutesElapsed++;
-            const speed = (completedTasksCounter / (totalMinutesElapsed / 60)).toFixed(2);
-            cruiseUI.textContent = `${speed} th/h`;
-        }, 60000);
-
-        // 11. إقلاع واشتعال النواة الشاملة (System Initialization Boot)
-        document.addEventListener('DOMContentLoaded', () => {
-            evaluateOperationalStreak();
-            
-            // استرجاع المذكرات الطائرة المفتوحة تلقائياً
-            memoUI.value = localStorage.getItem('sys_v5_rna_memo') || "";
-            
-            calculateActiveKineticBlock();
-            runCriticalExamCountdown();
-            updateApplicationMetrics();
-            
-            setInterval(calculateActiveKineticBlock, 1000); // تحديث دوري فلكي مستمر كل ثانية واحدة
-            logToBlackBox("🚀 BOOT SUCCESS: تم إقلاع كافة الأنظمة الفرعية الـ 100 المدمجة والمنظومة كاملة الجاهزية لدخول الملحمة!");
-        });
-    </script>
+    buildBtn.addEventListener('click', () => {
+      let title = 'تطبيق موقعي';
+      try {
+        const host = new URL(appSource.value).hostname.replace('www.', '');
+        title = `تطبيق ${host}`;
+      } catch (error) {
+        title = 'مشروع HTML جديد';
+      }
+      previewTitle.textContent = title;
+      buildBtn.textContent = 'تم تجهيز المعاينة ✓';
+      setTimeout(() => { buildBtn.textContent = 'بناء'; }, 1800);
+    });
+  </script>
 </body>
-</html>
-    
-  </body>
-  
 </html>
